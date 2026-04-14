@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZOTER CZ s.r.o. – Mikrobiální hnojiva pro moderní zemědělství</title>
+<meta name="description" content="AZOTER CZ s.r.o. – více než 30 let přinášíme inovativní mikrobiální hnojiva pro zemědělce. Půdní a listová aplikace, biologická ochrana rostlin.">
+<meta name="keywords" content="AZOTER, mikrobiální hnojivo, půdní hnojivo, biologické zemědělství, AZOTER F, AZOTER SC, AZOTER B, listová aplikace, BÖVI, AZOFOS">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="AZOTER CZ s.r.o. – Mikrobiální hnojiva">
+<meta property="og:description" content="Více než 30 let inovativních řešení pro moderní zemědělství.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.azoter.cz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a3a1a;
+    --green-mid: #2d5a27;
+    --green-accent: #4a8c3f;
+    --green-light: #7ab648;
+    --cream: #f5f0e8;
+    --sand: #e8dfc9;
+    --dark: #111810;
+    --text: #2a2a20;
+    --white: #ffffff;
+    --brown: #6b5c3e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(26,58,26,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    border-bottom: 1px solid rgba(122,182,72,0.3);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--green-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .nav-logo-sub {
+    font-size: 0.6rem;
+    color: var(--green-light);
+    letter-spacing: 2px;
+    margin-top: -4px;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.5rem 0.9rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--green-light);
+    background: rgba(122,182,72,0.1);
+  }
+
+  .nav-cta {
+    background: var(--green-light) !important;
+    color: var(--dark) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1.2rem !important;
+  }
+
+  .nav-cta:hover {
+    background: #8ec955 !important;
+    color: var(--dark) !important;
+  }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 6px;
+  }
+
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* SECTIONS */
+  section { display: none; min-height: 100vh; padding-top: 64px; }
+  section.active { display: block; }
+
+  /* HERO */
+  #home {
+    display: none;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--dark) 100%);
+    position: relative; overflow: hidden;
+  }
+
+  #home.active { display: flex; flex-direction: column; }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(122,182,72,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(122,182,72,0.06) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(122,182,72,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122,182,72,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(122,182,72,0.15);
+    border: 1px solid rgba(122,182,72,0.3);
+    color: var(--green-light);
+    font-size: 0.72rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 50px;
+    margin-bottom: 2rem; width: fit-content;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-h1 span {
+    color: var(--green-light);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--green-light);
+    color: var(--dark);
+  }
+
+  .btn-primary:hover {
+    background: #8ec955;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(122,182,72,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--green-light);
+    color: var(--green-light);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    margin-top: 5rem;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    padding: 1.8rem;
+    background: rgba(26,58,26,0.4);
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--green-light);
+    letter-spacing: 2px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* PAGE SECTIONS */
+  .page-section {
+    background: var(--cream);
+    padding: 5rem 2rem;
+  }
+
+  .page-section.dark {
+    background: var(--green-deep);
+    color: var(--white);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-accent);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .dark .section-label { color: var(--green-light); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--green-deep);
+    margin-bottom: 1rem;
+  }
+
+  .dark .section-title { color: var(--white); }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--brown);
+    max-width: 680px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .dark .section-desc { color: rgba(255,255,255,0.6); }
+
+  /* O NAS */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--green-deep);
+    border-radius: 16px;
+    padding: 3rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(122,182,72,0.1);
+  }
+
+  .about-card-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--green-light);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .about-card-text {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+
+  .about-features {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem;
+    background: var(--white);
+    border-radius: 10px;
+    border-left: 3px solid var(--green-light);
+  }
+
+  .feat-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(122,182,72,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .feat-title {
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--green-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .feat-desc {
+    font-size: 0.82rem;
+    color: var(--brown);
+    line-height: 1.5;
+  }
+
+  /* PRODUCTS */
+  .products-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+
+  .prod-tab {
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(45,90,39,0.2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: none;
+    color: var(--green-mid);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .prod-tab.active, .prod-tab:hover {
+    background: var(--green-mid);
+    color: var(--white);
+    border-color: var(--green-mid);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .prod-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid rgba(45,90,39,0.1);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prod-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-accent), var(--green-light));
+  }
+
+  .prod-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,90,39,0.12);
+  }
+
+  .prod-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    background: rgba(122,182,72,0.12);
+    color: var(--green-accent);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .prod-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--green-deep);
+    margin-bottom: 0.75rem;
+  }
+
+  .prod-desc {
+    font-size: 0.85rem;
+    color: var(--brown);
+    line-height: 1.65;
+  }
+
+  .prod-points {
+    margin-top: 1.2rem;
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+
+  .prod-points li {
+    font-size: 0.8rem;
+    color: var(--text);
+    display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+
+  .prod-points li::before {
+    content: '✓';
+    color: var(--green-light);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* APLIKACE */
+  .app-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .app-step {
+    padding: 2rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(122,182,72,0.2);
+    border-radius: 14px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(122,182,72,0.2);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .step-title {
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* OBJEDNAT / FORM */
+  .order-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .order-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--green-deep);
+    margin-bottom: 1rem;
+  }
+
+  .order-info p {
+    font-size: 0.9rem;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-block {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid rgba(45,90,39,0.1);
+  }
+
+  .contact-item-icon {
+    width: 38px; height: 38px;
+    background: rgba(122,182,72,0.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 0.7rem;
+    color: var(--brown);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .contact-item-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--green-deep);
+  }
+
+  /* FORM */
+  .order-form {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 1px solid rgba(45,90,39,0.1);
+    box-shadow: 0 8px 32px rgba(45,90,39,0.06);
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--green-deep);
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(45,90,39,0.1);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--green-mid);
+  }
+
+  input, select, textarea {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(45,90,39,0.15);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green-accent);
+    background: var(--white);
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232d5a27' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-submit {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    background: var(--green-mid);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .form-submit:hover {
+    background: var(--green-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45,90,39,0.25);
+  }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--brown);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .success-icon {
+    font-size: 3rem; margin-bottom: 1rem;
+  }
+
+  .success-msg h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--green-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-msg p { color: var(--brown); font-size: 0.9rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--green-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem;
+    flex-wrap: wrap; margin-bottom: 2rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.78rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .footer-links a:hover { color: var(--green-light); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+  }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none;
+    position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--green-deep);
+    border-top: 1px solid rgba(122,182,72,0.2);
+    padding: 1rem;
+    z-index: 999;
+    flex-direction: column; gap: 0.25rem;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    display: block;
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .mobile-nav a:hover, .mobile-nav a.active {
+    background: rgba(122,182,72,0.15);
+    color: var(--green-light);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .order-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat-item { padding: 1.2rem; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    nav { padding: 0 1.2rem; }
+    .hero-content { padding: 5rem 1.2rem 3rem; }
+    .page-section { padding: 3.5rem 1.2rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .app-steps { grid-template-columns: 1fr 1fr; }
+    .order-form { padding: 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .app-steps { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+
+  /* Animate-in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .fade-up:nth-child(2) { animation-delay: 0.1s; }
+  .fade-up:nth-child(3) { animation-delay: 0.2s; }
+  .fade-up:nth-child(4) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" onclick="showSection('home');return false;">
+    <div>
+      <div class="nav-logo-text">AZOTER</div>
+      <div class="nav-logo-sub">Více než 30 let inovací</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home');return false;" id="nav-home" class="active">Úvod</a></li>
+    <li><a href="#" onclick="showSection('onas');return false;" id="nav-onas">O nás</a></li>
+    <li><a href="#" onclick="showSection('aplikace');return false;" id="nav-aplikace">Aplikace</a></li>
+    <li><a href="#" onclick="showSection('produkty');return false;" id="nav-produkty">Produkty</a></li>
+    <li><a href="#" onclick="showSection('objednat');return false;" id="nav-objednat" class="nav-cta">Objednat</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showSection('home');toggleMobile();return false;" id="mob-home" class="active">Úvod</a>
+  <a href="#" onclick="showSection('onas');toggleMobile();return false;" id="mob-onas">O nás</a>
+  <a href="#" onclick="showSection('aplikace');toggleMobile();return false;" id="mob-aplikace">Aplikace</a>
+  <a href="#" onclick="showSection('produkty');toggleMobile();return false;" id="mob-produkty">Produkty</a>
+  <a href="#" onclick="showSection('objednat');toggleMobile();return false;" id="mob-objednat">Objednat</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">Inovativní mikrobiální hnojiva</div>
+    <h1 class="hero-h1 fade-up">
+      Zdravá půda.<br>
+      <span>Vyšší výnosy.</span>
+      Lepší zítřek.
+    </h1>
+    <p class="hero-sub fade-up">
+      Více než 30 let přinášíme zemědělcům špičkové biologické přípravky,
+      které obnovují mikrobiální život v půdě a zvyšují výnosy bez chemického zatížení.
+    </p>
+    <div class="hero-actions fade-up">
+      <button class="btn btn-primary" onclick="showSection('produkty')">Prozkoumat produkty</button>
+      <button class="btn btn-outline" onclick="showSection('objednat')">Nezávazná objednávka</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">Let zkušeností</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Zemí světa</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4×10⁹</span>
+        <span class="stat-label">KTJ/ml bakterií</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O NAS -->
+<section id="onas">
+  <div class="page-section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">Kdo jsme</div>
+          <h2 class="section-title">Tradice<br>& inovace</h2>
+          <p class="section-desc">
+            AZOTER CZ s.r.o. je česká distribuční společnost zastupující výrobce mikrobiálních hnojiv AZOTER Trading s.r.o.
+            Naším posláním je přinášet zemědělcům v České republice prověřená biologická řešení, která šetrně obnovují přirozený potenciál půdy.
+          </p>
+          <p class="section-desc">
+            Produkty AZOTER® jsou výsledkem více než 30 let výzkumu a tisíců polních pokusů na zemědělské půdě napříč Evropou.
+            Přípravky jsou certifikovány a schváleny i pro ekologické zemědělství.
+          </p>
+          <div class="about-features">
+            <div class="about-feat">
+              <div class="feat-icon">🌱</div>
+              <div>
+                <div class="feat-title">Ekologické zemědělství</div>
+                <div class="feat-desc">Všechny naše přípravky jsou schváleny pro použití v ekologickém zemědělství bez omezení.</div>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="feat-icon">🔬</div>
+              <div>
+                <div class="feat-title">Vědecky ověřeno</div>
+                <div class="feat-desc">Účinnost potvrzena řadou nezávislých polních pokusů na předních zemědělských univerzitách.</div>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="feat-icon">🌍</div>
+              <div>
+                <div class="feat-title">Celoevropská síť</div>
+                <div class="feat-desc">Přítomnost ve více než 15 zemích – od Česka po Itálii, Rumunsko a Ukrajinu.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-card-year">30+</div>
+            <div class="about-card-text">
+              Let přinášíme inovativní mikrobiální řešení pro zemědělce.<br><br>
+              Naše přípravky dosahují hustoty životaschopných bakteriálních zárodků
+              <strong style="color:var(--green-light)">4 × 10⁹ KTJ/ml</strong> – absolutní maximum na trhu.
+            </div>
+            <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);">
+              <div style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.75rem;">Kontakt</div>
+              <div style="color:var(--white);font-weight:500;font-size:0.9rem;">AZOTER CZ s.r.o.</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:4px;">
+                📧 azotercz@gmail.com<br>
+                📱 +420 731 055 826
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APLIKACE -->
+<section id="aplikace">
+  <div class="page-section dark">
+    <div class="container">
+      <div class="section-label">Jak to funguje</div>
+      <h2 class="section-title">Způsoby<br>aplikace</h2>
+      <p class="section-desc">
+        Přípravky AZOTER® lze aplikovat různými způsoby v závislosti na plodině a fázi vegetace.
+        Správná aplikace zajišťuje maximální účinnost a návratnost investice.
+      </p>
+      <div class="app-steps">
+        <div class="app-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">🌾</div>
+          <div class="step-title">Půdní aplikace (základní)</div>
+          <div class="step-desc">Aplikace do půdy při základním zpracování nebo setí. Bakterie kolonizují rhizosféru a zajišťují přísun živin po celé vegetační období.</div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">🌿</div>
+          <div class="step-title">Listová aplikace</div>
+          <div class="step-desc">Postřik listové plochy v průběhu vegetace. Listové přípravky AZOTER L a LF stimulují fotosyntézu a posílují přirozenou imunitu rostlin.</div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">🌱</div>
+          <div class="step-title">Mořidlo osiva</div>
+          <div class="step-desc">Přípravky lze aplikovat jako mořidlo osiva před setím. Bakterie jsou tak v přímém kontaktu s kořenovou soustavou od prvního dne.</div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">💧</div>
+          <div class="step-title">Fertigace</div>
+          <div class="step-desc">Aplikace prostřednictvím závlahového systému. Vhodné pro intenzivní zelinářskou a zahradnickou produkci.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUKTY -->
+<section id="produkty">
+  <div class="page-section">
+    <div class="container">
+      <div class="section-label">Naše portfolio</div>
+      <h2 class="section-title">Produkty<br>AZOTER®</h2>
+      <p class="section-desc">
+        Kompletní řada mikrobiálních přípravků pro půdní i listovou aplikaci.
+        Každý produkt je navržen pro specifické potřeby a plodiny.
+      </p>
+      <div class="products-tabs">
+        <button class="prod-tab active" onclick="filterProd('all',this)">Všechny</button>
+        <button class="prod-tab" onclick="filterProd('pudni',this)">Půdní aplikace</button>
+        <button class="prod-tab" onclick="filterProd('listova',this)">Listová aplikace</button>
+        <button class="prod-tab" onclick="filterProd('special',this)">Speciální</button>
+      </div>
+      <div class="products-grid" id="prodGrid">
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZOTER®</div>
+          <div class="prod-desc">Základní tekuté bakteriální hnojivo s hustotou 4×10⁹ KTJ/ml. Váže vzdušný dusík, zpřístupňuje fosfor a draslík. Dávkování 10 l/ha.</div>
+          <ul class="prod-points">
+            <li>Stálý přísun N, P, K pro rostliny</li>
+            <li>Produkuje fytohormony a vitamíny</li>
+            <li>Obnovuje mikrobiální život v půdě</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZOTER® F</div>
+          <div class="prod-desc">AZOTER® obohacený o Trichoderma atroviride. Biologicky obnovuje půdu a snižuje riziko primární infekce kořenového systému. Ideální pro obiloviny a kukuřici.</div>
+          <ul class="prod-points">
+            <li>Snižuje výskyt chorob kořenů</li>
+            <li>Zvyšuje odolnost plodin</li>
+            <li>Snižuje obsah mykotoxinů v produkci</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZOTER® SC</div>
+          <div class="prod-desc">Obsahuje Coniothyrium sp. – chrání řepku, slunečnici a hrách před primární infekcí kořenového systému a nadzemních částí. Zvyšuje obsah oleje.</div>
+          <ul class="prod-points">
+            <li>Ochrana řepky a slunečnice</li>
+            <li>Zvyšuje obsah oleje v produkci</li>
+            <li>Urychluje rozklad posklizňových zbytků</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZOTER® B</div>
+          <div class="prod-desc">S Pseudomonas putida – speciálně pro plodiny hnojené digestáty z bioplynových stanic. Odbourává aromatické látky a zbytky pesticidů v půdě.</div>
+          <ul class="prod-points">
+            <li>Urychluje rozklad digestátů BPS</li>
+            <li>Zvyšuje dostupnost živin z digestátů</li>
+            <li>Odbourává zbytky pesticidů v půdě</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZORHIZ®</div>
+          <div class="prod-desc">Speciální přípravek pro luštěniny a jeteloviny. Obsahuje symbiotické bakterie rodu Rhizobium, které fixují vzdušný dusík v kořenových hlízkách.</div>
+          <ul class="prod-points">
+            <li>Pro sóju, hrách, fazole, jetel</li>
+            <li>Maximální fixace vzdušného dusíku</li>
+            <li>Snižuje potřebu dusíkatých hnojiv</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="special">
+          <span class="prod-badge">Speciální</span>
+          <div class="prod-name">AZOFOS®</div>
+          <div class="prod-desc">Inteligentní řešení pro rozklad posklizňových zbytků a zpřístupnění živin. Ideální při minimalizačním zpracování půdy a pro sladovnický ječmen.</div>
+          <ul class="prod-points">
+            <li>Rozkládá slámu a posklizňové zbytky</li>
+            <li>Bez přebytečného dusíku</li>
+            <li>Pro minimalizační technologie</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="pudni">
+          <span class="prod-badge">Půdní aplikace</span>
+          <div class="prod-name">AZOTER® LAB</div>
+          <div class="prod-desc">Přípravek s laktobacily pro zlepšení struktury půdy a fermentaci organické hmoty. Vhodný pro intenzivní zelinářství a zahradnictví.</div>
+          <ul class="prod-points">
+            <li>Obsahuje prospěšné laktobacily</li>
+            <li>Zlepšuje půdní strukturu</li>
+            <li>Podporuje fermentaci organiky</li>
+            <li>Vhodné pro zahradnictví</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="special">
+          <span class="prod-badge">Speciální – půdní škůdci</span>
+          <div class="prod-name">BÖVI®</div>
+          <div class="prod-desc">Unikátní mikrobiální přípravek vyvinutý maďarskou společností PANNON-TRADE Kft. Účinně bojuje s půdními škůdci (drátovci, ponravy) biologickou cestou.</div>
+          <ul class="prod-points">
+            <li>Biologická ochrana před drátovci</li>
+            <li>Nahrazuje chemické insekticidy</li>
+            <li>Bezpečné pro životní prostředí</li>
+            <li>Certifikováno pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="listova">
+          <span class="prod-badge">Listová aplikace</span>
+          <div class="prod-name">AZOTER® L</div>
+          <div class="prod-desc">Základní listové bakteriální hnojivo pro podporu fotosyntézy a výživy rostlin v průběhu vegetace. Aplikuje se postřikem na list.</div>
+          <ul class="prod-points">
+            <li>Stimuluje fotosyntézu</li>
+            <li>Doplňková výživa v průběhu vegetace</li>
+            <li>Kombinovatelné s postřiky</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="listova">
+          <span class="prod-badge">Listová aplikace</span>
+          <div class="prod-name">AZOTER® L+</div>
+          <div class="prod-desc">Vylepšená verze AZOTER® L s vyšší koncentrací účinných mikroorganismů. Určena pro náročné podmínky a stresové situace rostlin (sucho, chlad).</div>
+          <ul class="prod-points">
+            <li>Vyšší účinnost při stresu rostlin</li>
+            <li>Pro náročné pěstitelské podmínky</li>
+            <li>Zvyšuje toleranci k suchu</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="listova">
+          <span class="prod-badge">Listová aplikace</span>
+          <div class="prod-name">AZOTER® LF</div>
+          <div class="prod-desc">Listový přípravek s Trichoderma atroviride pro ochranu nadzemních částí rostlin. Snižuje výskyt houbových chorob a zlepšuje celkovou kondici plodin.</div>
+          <ul class="prod-points">
+            <li>Ochrana listů před houbovými chorobami</li>
+            <li>Stimuluje imunitu plodin</li>
+            <li>Snižuje obsah mykotoxinů</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+        <div class="prod-card" data-cat="listova">
+          <span class="prod-badge">Listová aplikace</span>
+          <div class="prod-name">AZOTER® LF+</div>
+          <div class="prod-desc">Prémiový listový přípravek kombinující výhody AZOTER LF s posílenou formulací pro maximální biologickou ochranu v průběhu celé vegetace.</div>
+          <ul class="prod-points">
+            <li>Maximální biologická ochrana listů</li>
+            <li>Celosezónní účinnost</li>
+            <li>Kombinovatelné s fungicidy</li>
+            <li>Vhodné i pro ekologické zemědělství</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJEDNAT -->
+<section id="objednat">
+  <div class="page-section">
+    <div class="container">
+      
+      <h2 class="section-title">Objednejte<br>produkty</h2>
+      <div class="order-layout">
+        <div class="order-info">
+          <h3>Kontaktujte nás</h3>
+          <p>
+            Vyplňte formulář  a my se vám co nejdříve ozveme.
+            Rádi vám poradíme s výběrem správného přípravku pro vaše plodiny a podmínky.
+          </p>
+          <p>
+            Nebo nás kontaktujte přímo – jsme tu pro vás od pondělí do pátku.
+          </p>
+          <div class="contact-block">
+            <div class="contact-item">
+              <div class="contact-item-icon">🏢</div>
+              <div>
+                <div class="contact-item-label">Společnost</div>
+                <div class="contact-item-val">AZOTER CZ s.r.o.</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div>
+                <div class="contact-item-label">E-mail</div>
+                <div class="contact-item-val">azotercz@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📱</div>
+              <div>
+                <div class="contact-item-label">Mobil</div>
+                <div class="contact-item-val">731 055 826</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-form" id="orderFormWrap">
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="name">Jméno / Název firmy *</label>
+              <input type="text" id="name" placeholder="Jan Novák / Farma Novák s.r.o." required>
+            </div>
+            <div class="form-group">
+              <label for="ic">IČ</label>
+              <input type="text" id="ic" placeholder="12345678">
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" placeholder="vas@email.cz" required>
+            </div>
+            <div class="form-group">
+              <label for="mobil">Mobil *</label>
+              <input type="tel" id="mobil" placeholder="+420 xxx xxx xxx" required>
+            </div>
+            <div class="form-group">
+              <label for="misto">Místo dodání *</label>
+              <input type="text" id="misto" placeholder="Obec, PSČ" required>
+            </div>
+            <div class="form-group">
+              <label for="termin">Termín dodání *</label>
+              <input type="date" id="termin" required>
+            </div>
+            <div class="form-group">
+              <label for="plocha">Plocha v ha *</label>
+              <input type="number" id="plocha" placeholder="např. 150" min="0" step="0.1" required>
+            </div>
+            <div class="form-group full">
+              <label for="produkt">Produkt *</label>
+              <select id="produkt" required>
+                <option value="" disabled selected>— Vyberte produkt —</option>
+                <optgroup label="Půdní aplikace">
+                  <option value="AZOTER">AZOTER® (základní půdní hnojivo)</option>
+                  <option value="AZOTER F">AZOTER® F (s Trichoderma atroviride)</option>
+                  <option value="AZOTER SC">AZOTER® SC (pro řepku a slunečnici)</option>
+                  <option value="AZOTER B">AZOTER® B (pro hnojení digestáty)</option>
+                  <option value="AZORHIZ">AZORHIZ® (pro luštěniny)</option>
+                  <option value="AZOTER LAB">AZOTER® LAB (s laktobacily)</option>
+                </optgroup>
+                <optgroup label="Listová aplikace">
+                  <option value="AZOTER L">AZOTER® L (základní listový)</option>
+                  <option value="AZOTER L+">AZOTER® L+ (posílená verze)</option>
+                  <option value="AZOTER LF">AZOTER® LF (s Trichoderma atroviride)</option>
+                  <option value="AZOTER LF+">AZOTER® LF+ (prémiový listový)</option>
+                </optgroup>
+                <optgroup label="Speciální přípravky">
+                  <option value="AZOFOS">AZOFOS® (rozklad posklizňových zbytků)</option>
+                  <option value="BOVI">BÖVI® (ochrana před půdními škůdci)</option>
+                </optgroup>
+                <option value="Poradit">Chci poradit s výběrem</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="poznamka">Poznámka / Dotaz</label>
+              <textarea id="poznamka" placeholder="Plodiny, termín dodání, jiné požadavky..."></textarea>
+            </div>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Objednej →</button>
+          <div class="form-note">Objednávka je závazná s povinností platby.</div>
+        </div>
+
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">✅</div>
+          <h3>Odesláno!</h3>
+          <p>Vaše poptávka byla přijata. Ozveme se vám co nejdříve, nejpozději do 1 pracovního dne.</p>
+          <br>
+          <button class="btn btn-primary" onclick="resetForm()" style="margin:0 auto;">Nová poptávka</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">AZOTER</div>
+  <div class="footer-sub">Více než 30 let inovací</div>
+  <div class="footer-links">
+    <a onclick="showSection('home')">Úvod</a>
+    <a onclick="showSection('onas')">O nás</a>
+    <a onclick="showSection('aplikace')">Aplikace</a>
+    <a onclick="showSection('produkty')">Produkty</a>
+    <a onclick="showSection('objednat')">Objednat</a>
+  </div>
+  <div>📧 azotercz@gmail.com &nbsp;|&nbsp; 📱 731 055 826</div>
+  <div class="footer-copy">&copy; 2026 AZOTER CZ s.r.o. – Všechna práva vyhrazena</div>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('.mobile-nav a').forEach(a => a.classList.remove('active'));
+
+    const sec = document.getElementById(id);
+    if (sec) sec.classList.add('active');
+
+    const navEl = document.getElementById('nav-' + id);
+    const mobEl = document.getElementById('mob-' + id);
+    if (navEl) navEl.classList.add('active');
+    if (mobEl) mobEl.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMobile() {
+    const mn = document.getElementById('mobileNav');
+    mn.classList.toggle('open');
+  }
+
+  function filterProd(cat, btn) {
+    document.querySelectorAll('.prod-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.prod-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobil = document.getElementById('mobil').value.trim();
+    const misto = document.getElementById('misto').value.trim();
+    const produkt = document.getElementById('produkt').value;
+    const plocha = document.getElementById('plocha').value.trim();
+    const termin = document.getElementById('termin').value.trim();
+
+    if (!name || !email || !mobil || !misto || !termin || !plocha || !produkt) {
+      alert('Prosím vyplňte všechna povinná pole (označená *).');
+      return;
+    }
+
+    document.getElementById('orderFormWrap').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('name').value = '';
+    document.getElementById('ic').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('mobil').value = '';
+    document.getElementById('misto').value = '';
+    document.getElementById('plocha').value = '';
+    document.getElementById('termin').value = '';
+    document.getElementById('produkt').value = '';
+    document.getElementById('poznamka').value = '';
+    document.getElementById('orderFormWrap').style.display = '';
+    document.getElementById('successMsg').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
